@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechVoca Lab | 공학·과학 영어 단어 퀴즈</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --ink:#172033;
+      --muted:#64748b;
+      --primary:#2855d9;
+      --primary-dark:#19358b;
+      --accent:#16a085;
+      --border:#dbe4f0;
+      --good:#138a4b;
+      --good-bg:#dff7e9;
+      --bad:#b42318;
+      --bad-bg:#fee4e2;
+      --shadow:0 16px 45px rgba(23,32,51,.10);
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial,"Noto Sans KR",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 15% 0%,#dbeafe 0,transparent 30%),
+        radial-gradient(circle at 90% 10%,#ccfbf1 0,transparent 27%),
+        var(--bg);
+      min-height:100vh;
+    }
+
+    button,input,select{
+      font:inherit;
+    }
+
+    button{
+      cursor:pointer;
+    }
+
+    .topbar{
+      background:linear-gradient(135deg,#10245d,#2855d9 55%,#168f83);
+      color:#fff;
+      padding:38px 20px 34px;
+      text-align:center;
+    }
+
+    .topbar h1{
+      margin:0;
+      font-size:clamp(30px,5vw,52px);
+      letter-spacing:-1px;
+    }
+
+    .topbar p{
+      margin:10px 0 0;
+      opacity:.92;
+      font-size:17px;
+    }
+
+    .badge-row{
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .badge{
+      padding:7px 11px;
+      border-radius:999px;
+      background:rgba(255,255,255,.15);
+      font-size:13px;
+    }
+
+    main{
+      width:min(1120px,92%);
+      margin:28px auto 60px;
+    }
+
+    .panel{
+      background:var(--card);
+      border:1px solid rgba(219,228,240,.9);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:24px;
+      margin-bottom:22px;
+    }
+
+    .panel h2{
+      margin:0 0 15px;
+      font-size:22px;
+    }
+
+    .grid{
+      display:grid;
+      gap:14px;
+    }
+
+    .category-grid{
+      grid-template-columns:repeat(3,1fr);
+    }
+
+    .category-btn{
+      min-height:92px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:#fff;
+      padding:14px;
+      color:var(--ink);
+      font-weight:700;
+      transition:.18s ease;
+    }
+
+    .category-btn span{
+      display:block;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:400;
+      margin-top:5px;
+    }
+
+    .category-btn:hover{
+      transform:translateY(-2px);
+      border-color:#93aef5;
+    }
+
+    .category-btn.active{
+      background:#edf3ff;
+      border:2px solid var(--primary);
+      color:var(--primary-dark);
+    }
+
+    .toolbar{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      align-items:end;
+    }
+
+    .field label{
+      display:block;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .difficulty-row{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .difficulty-btn,
+    .mode-btn,
+    .primary-btn,
+    .secondary-btn{
+      border:0;
+      border-radius:12px;
+      padding:12px 16px;
+      font-weight:700;
+    }
+
+    .difficulty-btn{
+      background:#edf1f7;
+      color:#475569;
+    }
+
+    .difficulty-btn.active{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .mode-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .mode-btn{
+      background:#e8edf5;
+      color:#334155;
+    }
+
+    .mode-btn.active{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    .summary{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .stat{
+      background:#f8fafc;
+      border:1px solid var(--border);
+      padding:15px;
+      border-radius:14px;
+      text-align:center;
+    }
+
+    .stat b{
+      display:block;
+      font-size:24px;
+      color:var(--primary);
+    }
+
+    .stat span{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .study-head{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .search{
+      width:min(330px,100%);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:11px 13px;
+      outline:none;
+    }
+
+    .search:focus{
+      border-color:var(--primary);
+      box-shadow:0 0 0 3px rgba(40,85,217,.12);
+    }
+
+    .word-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:13px;
+      margin-top:18px;
+    }
+
+    .word-card{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      background:linear-gradient(180deg,#fff,#f8fbff);
+      min-height:150px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .word-card .no{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .word-card h3{
+      margin:9px 0 7px;
+      font-size:20px;
+      overflow-wrap:anywhere;
+    }
+
+    .word-card .ko{
+      color:var(--primary);
+      font-weight:700;
+    }
+
+    .speak-btn{
+      margin-top:14px;
+      width:100%;
+      border:0;
+      border-radius:10px;
+      padding:9px;
+      background:#eaf0ff;
+      color:var(--primary-dark);
+      font-weight:700;
+    }
+
+    .quiz-start{
+      display:flex;
+      justify-content:space-between;
+      gap:15px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .primary-btn{
+      background:var(--primary);
+      color:#fff;
+      padding:14px 22px;
+    }
+
+    .primary-btn:hover{
+      background:var(--primary-dark);
+    }
+
+    .secondary-btn{
+      background:#e8edf5;
+      color:#334155;
+    }
+
+    .hidden{
+      display:none!important;
+    }
+
+    .quiz-card{
+      max-width:820px;
+      margin:auto;
+    }
+
+    .quiz-top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+    }
+
+    .progress-track{
+      height:11px;
+      background:#e8edf5;
+      border-radius:999px;
+      overflow:hidden;
+      margin:15px 0 24px;
+    }
+
+    .progress-bar{
+      height:100%;
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+      width:0;
+      transition:.25s;
+    }
+
+    .question-word{
+      text-align:center;
+      font-size:clamp(32px,7vw,58px);
+      margin:12px 0 7px;
+      color:var(--primary-dark);
+      overflow-wrap:anywhere;
+    }
+
+    .question-help{
+      text-align:center;
+      color:var(--muted);
+      margin-bottom:24px;
+    }
+
+    .answers{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .answer-btn{
+      border:1px solid var(--border);
+      border-radius:14px;
+      min-height:68px;
+      padding:14px;
+      background:#fff;
+      color:var(--ink);
+      text-align:left;
+      font-weight:700;
+    }
+
+    .answer-btn:hover:not(:disabled){
+      border-color:var(--primary);
+      background:#f1f5ff;
+    }
+
+    .answer-btn.correct{
+      background:var(--good-bg);
+      border-color:#74c99a;
+      color:var(--good);
+    }
+
+    .answer-btn.wrong{
+      background:var(--bad-bg);
+      border-color:#f5a6a1;
+      color:var(--bad);
+    }
+
+    .feedback{
+      min-height:44px;
+      margin:18px 0 10px;
+      font-weight:700;
+      text-align:center;
+    }
+
+    .quiz-controls{
+      text-align:center;
+      margin-top:12px;
+    }
+
+    .result{
+      text-align:center;
+      padding:20px 4px;
+    }
+
+    .result-score{
+      font-size:56px;
+      font-weight:800;
+      color:var(--primary);
+    }
+
+    .result h2{
+      font-size:30px;
+      margin-bottom:7px;
+    }
+
+    .result p{
+      color:var(--muted);
+    }
+
+    .wrong-list{
+      margin-top:22px;
+      text-align:left;
+      display:grid;
+      gap:8px;
+    }
+
+    .wrong-item{
+      padding:12px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:#fafcff;
+    }
+
+    footer{
+      text-align:center;
+      color:var(--muted);
+      padding:28px 12px 45px;
+      font-size:13px;
+    }
+
+    @media(max-width:900px){
+      .category-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .word-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media(max-width:620px){
+      .category-grid,
+      .toolbar,
+      .summary,
+      .answers,
+      .word-grid{
+        grid-template-columns:1fr;
+      }
+
+      .panel{
+        padding:18px;
+      }
+
+      .topbar{
+        padding-top:30px;
+      }
+
+      .category-btn{
+        min-height:76px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <h1>TechVoca Lab</h1>
+    <p>공학·과학 분야별 영어 단어 학습 및 90문제 퀴즈</p>
+
+    <div class="badge-row">
+      <span class="badge">9 Categories</span>
+      <span class="badge">1,080 Words</span>
+      <span class="badge">Easy · Medium · Hard</span>
+      <span class="badge">90 Questions per Category</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>1. 카테고리 선택</h2>
+      <div id="categoryGrid" class="grid category-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="field">
+          <label>2. 난이도 선택</label>
+
+          <div class="difficulty-row">
+            <button class="difficulty-btn active" data-level="easy">
+              하 · Easy
+            </button>
+
+            <button class="difficulty-btn" data-level="medium">
+              중 · Medium
+            </button>
+
+            <button class="difficulty-btn" data-level="hard">
+              상 · Hard
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>3. 학습 방식</label>
+
+          <div class="mode-row">
+            <button class="mode-btn active" data-mode="study">
+              단어 학습
+            </button>
+
+            <button class="mode-btn" data-mode="quiz">
+              90문제 퀴즈
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="stat">
+          <b id="categoryCount">9</b>
+          <span>전체 카테고리</span>
+        </div>
+
+        <div class="stat">
+          <b>40</b>
+          <span>난이도별 단어</span>
+        </div>
+
+        <div class="stat">
+          <b>90</b>
+          <span>카테고리별 퀴즈</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="studySection" class="panel">
+      <div class="study-head">
+        <div>
+          <h2 id="studyTitle">단어 학습</h2>
+          <div id="studySub" style="color:var(--muted)"></div>
+        </div>
+
+        <input
+          id="searchInput"
+          class="search"
+          type="search"
+          placeholder="영어 또는 한국어로 검색"
+        >
+      </div>
+
+      <div id="wordGrid" class="word-grid"></div>
+    </section>
+
+    <section id="quizIntro" class="panel hidden">
+      <div class="quiz-start">
+        <div>
+          <h2 id="quizIntroTitle">90문제 퀴즈</h2>
+
+          <p style="margin:6px 0;color:var(--muted)">
+            선택한 카테고리에서 하·중·상 각 30문제씩,
+            총 90문제가 출제됩니다.
+          </p>
+        </div>
+
+        <button id="startQuizBtn" class="primary-btn">
+          퀴즈 시작
+        </button>
+      </div>
+    </section>
+
+    <section id="quizSection" class="panel hidden">
+      <div class="quiz-card">
+        <div class="quiz-top">
+          <b id="quizCategory"></b>
+          <span id="questionCounter">1 / 90</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <div id="questionArea">
+          <div
+            id="questionLevel"
+            style="text-align:center;color:var(--accent);font-weight:700"
+          ></div>
+
+          <h2 id="questionWord" class="question-word"></h2>
+
+          <div class="question-help">
+            가장 알맞은 한국어 뜻을 고르세요.
+          </div>
+
+          <div id="answerButtons" class="answers"></div>
+          <div id="feedback" class="feedback"></div>
+
+          <div class="quiz-controls">
+            <button id="nextBtn" class="primary-btn hidden">
+              다음 문제
+            </button>
+          </div>
+        </div>
+
+        <div id="resultArea" class="result hidden">
+          <h2>퀴즈 완료</h2>
+          <div id="resultScore" class="result-score">0 / 90</div>
+          <p id="resultMessage"></p>
+          <div id="wrongList" class="wrong-list"></div>
+
+          <div
+            style="
+              margin-top:22px;
+              display:flex;
+              gap:10px;
+              justify-content:center;
+              flex-wrap:wrap;
+            "
+          >
+            <button id="retryBtn" class="primary-btn">
+              다시 풀기
+            </button>
+
+            <button id="backBtn" class="secondary-btn">
+              단어 학습으로
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    HTML · CSS · JavaScript로 제작된 단일 파일 영어 학습 사이트
+  </footer>
+
+  <script>
+    const VOCAB_DATA = {
+      biotech: {
+        nameKo: "생명공학",
+        nameEn: "Biotechnology",
+
+        easy: [
+          { term: "cell", ko: "세포" },
+          { term: "gene", ko: "유전자" },
+          { term: "DNA", ko: "디엔에이" },
+          { term: "RNA", ko: "알엔에이" },
+          { term: "protein", ko: "단백질" },
+          { term: "enzyme", ko: "효소" },
+          { term: "bacteria", ko: "세균" },
+          { term: "virus", ko: "바이러스" },
+          { term: "culture", ko: "배양" },
+          { term: "tissue", ko: "조직" },
+          { term: "organism", ko: "생물" },
+          { term: "mutation", ko: "돌연변이" },
+          { term: "clone", ko: "복제체" },
+          { term: "vaccine", ko: "백신" },
+          { term: "antibody", ko: "항체" },
+          { term: "microbe", ko: "미생물" },
+          { term: "fermentation", ko: "발효" },
+          { term: "bioreactor", ko: "생물반응기" },
+          { term: "sample", ko: "시료" },
+          { term: "medium", ko: "배지" },
+          { term: "growth", ko: "성장" },
+          { term: "strain", ko: "균주" },
+          { term: "plasmid", ko: "플라스미드" },
+          { term: "sequence", ko: "서열" },
+          { term: "genome", ko: "유전체" },
+          { term: "biomass", ko: "생물량" },
+          { term: "sterile", ko: "멸균된" },
+          { term: "incubation", ko: "배양" },
+          { term: "centrifuge", ko: "원심분리기" },
+          { term: "pipette", ko: "피펫" },
+          { term: "colony", ko: "집락" },
+          { term: "biomarker", ko: "생체표지자" },
+          { term: "biosensor", ko: "바이오센서" },
+          { term: "therapy", ko: "치료법" },
+          { term: "diagnosis", ko: "진단" },
+          { term: "recombinant", ko: "재조합의" },
+          { term: "transgenic", ko: "형질전환의" },
+          { term: "biodegradable", ko: "생분해성의" },
+          { term: "metabolism", ko: "물질대사" },
+          { term: "microorganism", ko: "미생물" }
+        ],
+
+        medium: [
+          { term: "gene expression", ko: "유전자 발현" },
+          { term: "cell membrane", ko: "세포막" },
+          { term: "cell division", ko: "세포 분열" },
+          { term: "stem cell", ko: "줄기세포" },
+          { term: "restriction enzyme", ko: "제한 효소" },
+          { term: "DNA replication", ko: "DNA 복제" },
+          { term: "transcription", ko: "전사" },
+          { term: "translation", ko: "번역" },
+          { term: "polymerase", ko: "중합효소" },
+          { term: "primer", ko: "프라이머" },
+          { term: "electrophoresis", ko: "전기영동" },
+          { term: "chromosome", ko: "염색체" },
+          { term: "genetic engineering", ko: "유전공학" },
+          { term: "genome editing", ko: "유전체 편집" },
+          { term: "CRISPR", ko: "크리스퍼" },
+          { term: "vector", ko: "벡터" },
+          { term: "host cell", ko: "숙주 세포" },
+          { term: "cell line", ko: "세포주" },
+          { term: "hybridoma", ko: "하이브리도마" },
+          { term: "monoclonal antibody", ko: "단일클론 항체" },
+          { term: "immunoassay", ko: "면역분석" },
+          { term: "antigen", ko: "항원" },
+          { term: "bioinformatics", ko: "생물정보학" },
+          { term: "proteomics", ko: "단백질체학" },
+          { term: "genomics", ko: "유전체학" },
+          { term: "metabolomics", ko: "대사체학" },
+          { term: "upstream process", ko: "상류 공정" },
+          { term: "downstream process", ko: "하류 공정" },
+          { term: "cell viability", ko: "세포 생존율" },
+          { term: "growth curve", ko: "성장 곡선" },
+          { term: "aseptic technique", ko: "무균 조작" },
+          { term: "contamination", ko: "오염" },
+          { term: "lyophilization", ko: "동결건조" },
+          { term: "chromatography", ko: "크로마토그래피" },
+          { term: "purification", ko: "정제" },
+          { term: "yield", ko: "수율" },
+          { term: "productivity", ko: "생산성" },
+          { term: "substrate", ko: "기질" },
+          { term: "inoculation", ko: "접종" },
+          { term: "bioconversion", ko: "생물전환" }
+        ],
+
+        hard: [
+          { term: "synthetic biology", ko: "합성생물학" },
+          { term: "metabolic engineering", ko: "대사공학" },
+          { term: "directed evolution", ko: "지향성 진화" },
+          {
+            term: "site-directed mutagenesis",
+            ko: "부위 특이적 돌연변이 유발"
+          },
+          {
+            term: "next-generation sequencing",
+            ko: "차세대 염기서열 분석"
+          },
+          {
+            term: "single-cell sequencing",
+            ko: "단일세포 염기서열 분석"
+          },
+          { term: "epigenetics", ko: "후성유전학" },
+          { term: "epigenome", ko: "후성유전체" },
+          { term: "transcriptome", ko: "전사체" },
+          { term: "proteome", ko: "단백질체" },
+          { term: "metabolome", ko: "대사체" },
+          { term: "ribosome profiling", ko: "리보솜 프로파일링" },
+          { term: "gene knockout", ko: "유전자 제거" },
+          { term: "gene knockdown", ko: "유전자 발현 억제" },
+          { term: "RNA interference", ko: "RNA 간섭" },
+          { term: "viral vector", ko: "바이러스 벡터" },
+          { term: "nonviral delivery", ko: "비바이러스성 전달" },
+          { term: "liposome", ko: "리포솜" },
+          { term: "nanocarrier", ko: "나노운반체" },
+          { term: "bioprinting", ko: "바이오프린팅" },
+          { term: "organoid", ko: "오가노이드" },
+          { term: "tissue engineering", ko: "조직공학" },
+          { term: "scaffold", ko: "지지체" },
+          { term: "biocompatibility", ko: "생체적합성" },
+          { term: "pharmacogenomics", ko: "약물유전체학" },
+          { term: "personalized medicine", ko: "맞춤의학" },
+          { term: "systems biology", ko: "시스템생물학" },
+          { term: "flux analysis", ko: "대사 흐름 분석" },
+          { term: "chemostat", ko: "연속배양기" },
+          { term: "fed-batch culture", ko: "유가식 배양" },
+          { term: "perfusion culture", ko: "관류 배양" },
+          { term: "mass transfer", ko: "물질전달" },
+          { term: "oxygen transfer rate", ko: "산소전달속도" },
+          { term: "specific growth rate", ko: "비성장속도" },
+          { term: "cell immobilization", ko: "세포 고정화" },
+          { term: "protein folding", ko: "단백질 접힘" },
+          {
+            term: "post-translational modification",
+            ko: "번역 후 변형"
+          },
+          { term: "affinity purification", ko: "친화 정제" },
+          { term: "biosafety level", ko: "생물안전등급" },
+          {
+            term: "good manufacturing practice",
+            ko: "우수 의약품 제조관리 기준"
+          }
+        ]
+      },
+
+      chemeng: {
+        nameKo: "화학공학",
+        nameEn: "Chemical Engineering",
+
+        easy: [
+          { term: "process", ko: "공정" },
+          { term: "reactor", ko: "반응기" },
+          { term: "pipe", ko: "배관" },
+          { term: "pump", ko: "펌프" },
+          { term: "valve", ko: "밸브" },
+          { term: "tank", ko: "탱크" },
+          { term: "flow", ko: "흐름" },
+          { term: "pressure", ko: "압력" },
+          { term: "temperature", ko: "온도" },
+          { term: "heat", ko: "열" },
+          { term: "mass", ko: "질량" },
+          { term: "energy", ko: "에너지" },
+          { term: "mixture", ko: "혼합물" },
+          { term: "solution", ko: "용액" },
+          { term: "gas", ko: "기체" },
+          { term: "liquid", ko: "액체" },
+          { term: "solid", ko: "고체" },
+          { term: "feed", ko: "원료 공급" },
+          { term: "product", ko: "생성물" },
+          { term: "waste", ko: "폐기물" },
+          { term: "filter", ko: "필터" },
+          { term: "separator", ko: "분리기" },
+          { term: "column", ko: "탑" },
+          { term: "condenser", ko: "응축기" },
+          { term: "boiler", ko: "보일러" },
+          { term: "cooler", ko: "냉각기" },
+          { term: "heater", ko: "가열기" },
+          { term: "solvent", ko: "용매" },
+          { term: "catalyst", ko: "촉매" },
+          { term: "reaction", ko: "반응" },
+          { term: "conversion", ko: "전환율" },
+          { term: "yield", ko: "수율" },
+          { term: "purity", ko: "순도" },
+          { term: "concentration", ko: "농도" },
+          { term: "density", ko: "밀도" },
+          { term: "viscosity", ko: "점도" },
+          { term: "diffusion", ko: "확산" },
+          { term: "evaporation", ko: "증발" },
+          { term: "distillation", ko: "증류" },
+          { term: "absorption", ko: "흡수" }
+        ],
+
+        medium: [
+          { term: "heat transfer", ko: "열전달" },
+          { term: "mass transfer", ko: "물질전달" },
+          { term: "fluid mechanics", ko: "유체역학" },
+          { term: "reaction rate", ko: "반응 속도" },
+          { term: "rate constant", ko: "속도 상수" },
+          { term: "activation energy", ko: "활성화 에너지" },
+          { term: "chemical equilibrium", ko: "화학 평형" },
+          { term: "phase equilibrium", ko: "상평형" },
+          { term: "vapor pressure", ko: "증기압" },
+          { term: "boiling point", ko: "끓는점" },
+          { term: "flash drum", ko: "플래시 드럼" },
+          { term: "packed column", ko: "충전탑" },
+          { term: "tray column", ko: "단탑" },
+          { term: "heat exchanger", ko: "열교환기" },
+          {
+            term: "shell-and-tube exchanger",
+            ko: "다관식 열교환기"
+          },
+          { term: "reflux ratio", ko: "환류비" },
+          { term: "residence time", ko: "체류시간" },
+          { term: "batch reactor", ko: "회분식 반응기" },
+          { term: "continuous reactor", ko: "연속식 반응기" },
+          {
+            term: "plug flow reactor",
+            ko: "관형 흐름 반응기"
+          },
+          {
+            term: "stirred tank reactor",
+            ko: "교반 탱크 반응기"
+          },
+          { term: "process control", ko: "공정 제어" },
+          { term: "set point", ko: "설정값" },
+          { term: "feedback control", ko: "피드백 제어" },
+          { term: "sensor", ko: "센서" },
+          { term: "actuator", ko: "작동기" },
+          { term: "process variable", ko: "공정 변수" },
+          { term: "material balance", ko: "물질수지" },
+          { term: "energy balance", ko: "에너지수지" },
+          { term: "unit operation", ko: "단위조작" },
+          { term: "filtration", ko: "여과" },
+          { term: "extraction", ko: "추출" },
+          { term: "crystallization", ko: "결정화" },
+          { term: "drying", ko: "건조" },
+          { term: "membrane separation", ko: "막 분리" },
+          { term: "adsorption", ko: "흡착" },
+          { term: "desorption", ko: "탈착" },
+          { term: "fluidization", ko: "유동화" },
+          { term: "agitation", ko: "교반" },
+          { term: "mixing", ko: "혼합" }
+        ],
+
+        hard: [
+          { term: "transport phenomena", ko: "전달현상" },
+          {
+            term: "Navier-Stokes equation",
+            ko: "나비에-스토크스 방정식"
+          },
+          { term: "Reynolds number", ko: "레이놀즈수" },
+          { term: "Prandtl number", ko: "프란틀수" },
+          { term: "Nusselt number", ko: "누셀트수" },
+          { term: "Schmidt number", ko: "슈미트수" },
+          { term: "Sherwood number", ko: "셔우드수" },
+          { term: "Fick's law", ko: "픽의 법칙" },
+          { term: "Fourier's law", ko: "푸리에 법칙" },
+          {
+            term: "Newton's law of cooling",
+            ko: "뉴턴의 냉각 법칙"
+          },
+          { term: "boundary layer", ko: "경계층" },
+          { term: "turbulent flow", ko: "난류" },
+          { term: "laminar flow", ko: "층류" },
+          { term: "pressure drop", ko: "압력 강하" },
+          { term: "fugacity", ko: "퓨가시티" },
+          { term: "activity coefficient", ko: "활동도 계수" },
+          { term: "equation of state", ko: "상태방정식" },
+          {
+            term: "vapor-liquid equilibrium",
+            ko: "기액 평형"
+          },
+          {
+            term: "liquid-liquid extraction",
+            ko: "액액 추출"
+          },
+          { term: "azeotrope", ko: "공비혼합물" },
+          { term: "relative volatility", ko: "상대 휘발도" },
+          {
+            term: "McCabe-Thiele method",
+            ko: "맥케이브-틸 방법"
+          },
+          { term: "process simulation", ko: "공정 모사" },
+          { term: "process integration", ko: "공정 통합" },
+          { term: "pinch analysis", ko: "핀치 분석" },
+          { term: "exergy", ko: "엑서지" },
+          { term: "process intensification", ko: "공정 강화" },
+          { term: "catalytic selectivity", ko: "촉매 선택도" },
+          { term: "space velocity", ko: "공간속도" },
+          { term: "Damkohler number", ko: "담쾰러수" },
+          { term: "Thiele modulus", ko: "틸레 계수" },
+          { term: "effectiveness factor", ko: "유효성 계수" },
+          {
+            term: "residence time distribution",
+            ko: "체류시간분포"
+          },
+          {
+            term: "computational fluid dynamics",
+            ko: "전산유체역학"
+          },
+          {
+            term: "hazard and operability study",
+            ko: "위험 및 운전성 분석"
+          },
+          { term: "process safety", ko: "공정 안전" },
+          { term: "runaway reaction", ko: "폭주 반응" },
+          {
+            term: "inherently safer design",
+            ko: "본질 안전 설계"
+          },
+          { term: "life-cycle assessment", ko: "전과정평가" },
+          { term: "carbon capture", ko: "탄소 포집" }
+        ]
+      },
+
+      computer: {
+        nameKo: "컴퓨터공학",
+        nameEn: "Computer Engineering",
+
+        easy: [
+          { term: "computer", ko: "컴퓨터" },
+          { term: "code", ko: "코드" },
+          { term: "program", ko: "프로그램" },
+          { term: "data", ko: "데이터" },
+          { term: "file", ko: "파일" },
+          { term: "memory", ko: "메모리" },
+          { term: "processor", ko: "프로세서" },
+          { term: "keyboard", ko: "키보드" },
+          { term: "screen", ko: "화면" },
+          { term: "network", ko: "네트워크" },
+          { term: "server", ko: "서버" },
+          { term: "client", ko: "클라이언트" },
+          { term: "input", ko: "입력" },
+          { term: "output", ko: "출력" },
+          { term: "binary", ko: "이진법" },
+          { term: "bit", ko: "비트" },
+          { term: "byte", ko: "바이트" },
+          { term: "algorithm", ko: "알고리즘" },
+          { term: "variable", ko: "변수" },
+          { term: "function", ko: "함수" },
+          { term: "loop", ko: "반복문" },
+          { term: "condition", ko: "조건문" },
+          { term: "array", ko: "배열" },
+          { term: "string", ko: "문자열" },
+          { term: "integer", ko: "정수" },
+          { term: "database", ko: "데이터베이스" },
+          { term: "website", ko: "웹사이트" },
+          { term: "browser", ko: "브라우저" },
+          { term: "software", ko: "소프트웨어" },
+          { term: "hardware", ko: "하드웨어" },
+          { term: "bug", ko: "오류" },
+          { term: "debugging", ko: "디버깅" },
+          { term: "password", ko: "비밀번호" },
+          { term: "user", ko: "사용자" },
+          { term: "interface", ko: "인터페이스" },
+          { term: "application", ko: "응용 프로그램" },
+          { term: "operating system", ko: "운영체제" },
+          { term: "storage", ko: "저장장치" },
+          { term: "cloud", ko: "클라우드" },
+          { term: "security", ko: "보안" }
+        ],
+
+        medium: [
+          { term: "source code", ko: "소스 코드" },
+          { term: "compiler", ko: "컴파일러" },
+          { term: "interpreter", ko: "인터프리터" },
+          {
+            term: "object-oriented programming",
+            ko: "객체지향 프로그래밍"
+          },
+          { term: "class", ko: "클래스" },
+          { term: "object", ko: "객체" },
+          { term: "inheritance", ko: "상속" },
+          { term: "polymorphism", ko: "다형성" },
+          { term: "encapsulation", ko: "캡슐화" },
+          { term: "recursion", ko: "재귀" },
+          { term: "stack", ko: "스택" },
+          { term: "queue", ko: "큐" },
+          { term: "linked list", ko: "연결 리스트" },
+          { term: "tree", ko: "트리" },
+          { term: "graph", ko: "그래프" },
+          { term: "hash table", ko: "해시 테이블" },
+          { term: "sorting", ko: "정렬" },
+          { term: "searching", ko: "탐색" },
+          { term: "time complexity", ko: "시간 복잡도" },
+          { term: "space complexity", ko: "공간 복잡도" },
+          { term: "API", ko: "응용 프로그램 인터페이스" },
+          { term: "protocol", ko: "프로토콜" },
+          { term: "IP address", ko: "아이피 주소" },
+          { term: "router", ko: "라우터" },
+          { term: "packet", ko: "패킷" },
+          { term: "bandwidth", ko: "대역폭" },
+          { term: "latency", ko: "지연시간" },
+          { term: "encryption", ko: "암호화" },
+          { term: "authentication", ko: "인증" },
+          { term: "firewall", ko: "방화벽" },
+          { term: "virtual machine", ko: "가상 머신" },
+          { term: "container", ko: "컨테이너" },
+          { term: "version control", ko: "버전 관리" },
+          { term: "repository", ko: "저장소" },
+          { term: "branch", ko: "브랜치" },
+          { term: "commit", ko: "커밋" },
+          { term: "framework", ko: "프레임워크" },
+          { term: "library", ko: "라이브러리" },
+          { term: "frontend", ko: "프론트엔드" },
+          { term: "backend", ko: "백엔드" }
+        ],
+
+        hard: [
+          { term: "computer architecture", ko: "컴퓨터 구조" },
+          {
+            term: "instruction set architecture",
+            ko: "명령어 집합 구조"
+          },
+          { term: "microarchitecture", ko: "마이크로아키텍처" },
+          { term: "pipeline", ko: "파이프라인" },
+          { term: "cache coherence", ko: "캐시 일관성" },
+          { term: "branch prediction", ko: "분기 예측" },
+          {
+            term: "superscalar processing",
+            ko: "슈퍼스칼라 처리"
+          },
+          { term: "parallel computing", ko: "병렬 컴퓨팅" },
+          { term: "distributed computing", ko: "분산 컴퓨팅" },
+          { term: "concurrency", ko: "동시성" },
+          { term: "multithreading", ko: "다중 스레딩" },
+          { term: "deadlock", ko: "교착상태" },
+          { term: "semaphore", ko: "세마포어" },
+          { term: "mutex", ko: "뮤텍스" },
+          { term: "virtual memory", ko: "가상 메모리" },
+          { term: "page replacement", ko: "페이지 교체" },
+          { term: "memory hierarchy", ko: "메모리 계층" },
+          {
+            term: "database normalization",
+            ko: "데이터베이스 정규화"
+          },
+          {
+            term: "transaction isolation",
+            ko: "트랜잭션 격리"
+          },
+          { term: "distributed consensus", ko: "분산 합의" },
+          { term: "fault tolerance", ko: "결함 허용" },
+          { term: "load balancing", ko: "부하 분산" },
+          { term: "cryptographic hash", ko: "암호학적 해시" },
+          {
+            term: "public-key cryptography",
+            ko: "공개키 암호화"
+          },
+          { term: "zero-knowledge proof", ko: "영지식 증명" },
+          { term: "machine learning", ko: "기계학습" },
+          { term: "neural network", ko: "신경망" },
+          { term: "backpropagation", ko: "역전파" },
+          { term: "gradient descent", ko: "경사하강법" },
+          { term: "overfitting", ko: "과적합" },
+          { term: "regularization", ko: "정규화" },
+          { term: "computer vision", ko: "컴퓨터 비전" },
+          {
+            term: "natural language processing",
+            ko: "자연어 처리"
+          },
+          { term: "embedded system", ko: "임베디드 시스템" },
+          {
+            term: "real-time operating system",
+            ko: "실시간 운영체제"
+          },
+          {
+            term: "field-programmable gate array",
+            ko: "필드 프로그래머블 게이트 어레이"
+          },
+          {
+            term: "hardware description language",
+            ko: "하드웨어 기술 언어"
+          },
+          { term: "edge computing", ko: "엣지 컴퓨팅" },
+          { term: "quantum computing", ko: "양자 컴퓨팅" },
+          {
+            term: "computational complexity",
+            ko: "계산 복잡도"
+          }
+        ]
+      },
+
+      electronics: {
+        nameKo: "전자공학",
+        nameEn: "Electronic Engineering",
+
+        easy: [
+          { term: "circuit", ko: "회로" },
+          { term: "current", ko: "전류" },
+          { term: "voltage", ko: "전압" },
+          { term: "resistance", ko: "저항" },
+          { term: "battery", ko: "전지" },
+          { term: "wire", ko: "전선" },
+          { term: "switch", ko: "스위치" },
+          { term: "signal", ko: "신호" },
+          { term: "sensor", ko: "센서" },
+          { term: "motor", ko: "전동기" },
+          { term: "generator", ko: "발전기" },
+          { term: "magnet", ko: "자석" },
+          { term: "electron", ko: "전자" },
+          { term: "charge", ko: "전하" },
+          { term: "power", ko: "전력" },
+          { term: "energy", ko: "에너지" },
+          { term: "lamp", ko: "전구" },
+          { term: "device", ko: "소자" },
+          { term: "component", ko: "부품" },
+          { term: "board", ko: "기판" },
+          { term: "chip", ko: "칩" },
+          { term: "transistor", ko: "트랜지스터" },
+          { term: "diode", ko: "다이오드" },
+          { term: "capacitor", ko: "축전기" },
+          { term: "inductor", ko: "인덕터" },
+          { term: "ground", ko: "접지" },
+          { term: "frequency", ko: "주파수" },
+          { term: "wave", ko: "파동" },
+          { term: "antenna", ko: "안테나" },
+          { term: "receiver", ko: "수신기" },
+          { term: "transmitter", ko: "송신기" },
+          { term: "amplifier", ko: "증폭기" },
+          { term: "speaker", ko: "스피커" },
+          { term: "microphone", ko: "마이크" },
+          { term: "display", ko: "디스플레이" },
+          { term: "digital", ko: "디지털의" },
+          { term: "analog", ko: "아날로그의" },
+          { term: "semiconductor", ko: "반도체" },
+          { term: "terminal", ko: "단자" },
+          { term: "connector", ko: "커넥터" }
+        ],
+
+        medium: [
+          { term: "Ohm's law", ko: "옴의 법칙" },
+          { term: "Kirchhoff's law", ko: "키르히호프 법칙" },
+          { term: "direct current", ko: "직류" },
+          { term: "alternating current", ko: "교류" },
+          { term: "electric field", ko: "전기장" },
+          { term: "magnetic field", ko: "자기장" },
+          {
+            term: "electromagnetic induction",
+            ko: "전자기 유도"
+          },
+          { term: "impedance", ko: "임피던스" },
+          { term: "reactance", ko: "리액턴스" },
+          { term: "resonance", ko: "공진" },
+          { term: "oscillator", ko: "발진기" },
+          { term: "rectifier", ko: "정류기" },
+          { term: "voltage regulator", ko: "전압 조정기" },
+          { term: "operational amplifier", ko: "연산증폭기" },
+          { term: "logic gate", ko: "논리 게이트" },
+          { term: "flip-flop", ko: "플립플롭" },
+          { term: "register", ko: "레지스터" },
+          { term: "counter", ko: "카운터" },
+          { term: "multiplexer", ko: "멀티플렉서" },
+          {
+            term: "analog-to-digital converter",
+            ko: "아날로그-디지털 변환기"
+          },
+          {
+            term: "digital-to-analog converter",
+            ko: "디지털-아날로그 변환기"
+          },
+          {
+            term: "printed circuit board",
+            ko: "인쇄회로기판"
+          },
+          { term: "integrated circuit", ko: "집적회로" },
+          { term: "microcontroller", ko: "마이크로컨트롤러" },
+          { term: "embedded system", ko: "임베디드 시스템" },
+          {
+            term: "pulse width modulation",
+            ko: "펄스 폭 변조"
+          },
+          { term: "sampling rate", ko: "샘플링 속도" },
+          { term: "signal processing", ko: "신호 처리" },
+          { term: "filter circuit", ko: "필터 회로" },
+          { term: "low-pass filter", ko: "저역통과필터" },
+          { term: "high-pass filter", ko: "고역통과필터" },
+          { term: "feedback", ko: "피드백" },
+          { term: "gain", ko: "이득" },
+          { term: "noise", ko: "잡음" },
+          {
+            term: "signal-to-noise ratio",
+            ko: "신호대잡음비"
+          },
+          { term: "transmission line", ko: "전송선" },
+          { term: "waveform", ko: "파형" },
+          { term: "phase difference", ko: "위상차" },
+          { term: "power supply", ko: "전원 공급 장치" },
+          { term: "short circuit", ko: "단락" }
+        ],
+
+        hard: [
+          { term: "semiconductor physics", ko: "반도체 물리학" },
+          { term: "band gap", ko: "밴드갭" },
+          { term: "Fermi level", ko: "페르미 준위" },
+          { term: "carrier concentration", ko: "운반자 농도" },
+          { term: "electron mobility", ko: "전자 이동도" },
+          { term: "hole mobility", ko: "정공 이동도" },
+          { term: "p-n junction", ko: "피엔 접합" },
+          { term: "depletion region", ko: "공핍층" },
+          { term: "breakdown voltage", ko: "항복 전압" },
+          {
+            term: "metal-oxide-semiconductor field-effect transistor",
+            ko: "금속 산화막 반도체 전계효과 트랜지스터"
+          },
+          {
+            term: "bipolar junction transistor",
+            ko: "접합형 양극성 트랜지스터"
+          },
+          {
+            term: "complementary metal-oxide-semiconductor",
+            ko: "상보형 금속 산화막 반도체"
+          },
+          { term: "small-signal model", ko: "소신호 모델" },
+          { term: "frequency response", ko: "주파수 응답" },
+          { term: "Bode plot", ko: "보드 선도" },
+          { term: "transfer function", ko: "전달함수" },
+          { term: "Laplace transform", ko: "라플라스 변환" },
+          { term: "Fourier transform", ko: "푸리에 변환" },
+          { term: "convolution", ko: "합성곱" },
+          { term: "z-transform", ko: "제트 변환" },
+          {
+            term: "digital signal processing",
+            ko: "디지털 신호 처리"
+          },
+          {
+            term: "finite impulse response filter",
+            ko: "유한 임펄스 응답 필터"
+          },
+          {
+            term: "infinite impulse response filter",
+            ko: "무한 임펄스 응답 필터"
+          },
+          { term: "phase-locked loop", ko: "위상고정루프" },
+          {
+            term: "radio-frequency circuit",
+            ko: "무선주파수 회로"
+          },
+          { term: "impedance matching", ko: "임피던스 정합" },
+          { term: "Smith chart", ko: "스미스 차트" },
+          {
+            term: "electromagnetic compatibility",
+            ko: "전자기 적합성"
+          },
+          {
+            term: "electromagnetic interference",
+            ko: "전자기 간섭"
+          },
+          {
+            term: "very-large-scale integration",
+            ko: "초고밀도 집적회로"
+          },
+          { term: "system-on-chip", ko: "시스템온칩" },
+          { term: "static timing analysis", ko: "정적 타이밍 분석" },
+          { term: "clock skew", ko: "클록 스큐" },
+          { term: "setup time", ko: "셋업 시간" },
+          { term: "hold time", ko: "홀드 시간" },
+          { term: "power electronics", ko: "전력전자" },
+          { term: "switching converter", ko: "스위칭 변환기" },
+          {
+            term: "pulse-code modulation",
+            ko: "펄스 부호 변조"
+          },
+          {
+            term: "quadrature amplitude modulation",
+            ko: "직교 진폭 변조"
+          },
+          { term: "error-correcting code", ko: "오류 정정 부호" }
+        ]
+      },
+
+      physics: {
+        nameKo: "물리학",
+        nameEn: "Physics",
+
+        easy: [
+          { term: "motion", ko: "운동" },
+          { term: "force", ko: "힘" },
+          { term: "mass", ko: "질량" },
+          { term: "speed", ko: "속력" },
+          { term: "velocity", ko: "속도" },
+          { term: "acceleration", ko: "가속도" },
+          { term: "distance", ko: "거리" },
+          { term: "time", ko: "시간" },
+          { term: "gravity", ko: "중력" },
+          { term: "energy", ko: "에너지" },
+          { term: "work", ko: "일" },
+          { term: "power", ko: "일률" },
+          { term: "momentum", ko: "운동량" },
+          { term: "collision", ko: "충돌" },
+          { term: "friction", ko: "마찰" },
+          { term: "pressure", ko: "압력" },
+          { term: "density", ko: "밀도" },
+          { term: "temperature", ko: "온도" },
+          { term: "heat", ko: "열" },
+          { term: "light", ko: "빛" },
+          { term: "sound", ko: "소리" },
+          { term: "wave", ko: "파동" },
+          { term: "frequency", ko: "주파수" },
+          { term: "wavelength", ko: "파장" },
+          { term: "amplitude", ko: "진폭" },
+          { term: "reflection", ko: "반사" },
+          { term: "refraction", ko: "굴절" },
+          { term: "lens", ko: "렌즈" },
+          { term: "mirror", ko: "거울" },
+          { term: "electricity", ko: "전기" },
+          { term: "magnetism", ko: "자기" },
+          { term: "charge", ko: "전하" },
+          { term: "current", ko: "전류" },
+          { term: "voltage", ko: "전압" },
+          { term: "resistance", ko: "저항" },
+          { term: "atom", ko: "원자" },
+          { term: "electron", ko: "전자" },
+          { term: "proton", ko: "양성자" },
+          { term: "neutron", ko: "중성자" },
+          { term: "radiation", ko: "복사" }
+        ],
+
+        medium: [
+          { term: "displacement", ko: "변위" },
+          { term: "uniform motion", ko: "등속 운동" },
+          { term: "projectile motion", ko: "포물선 운동" },
+          { term: "free fall", ko: "자유 낙하" },
+          { term: "centripetal force", ko: "구심력" },
+          { term: "torque", ko: "돌림힘" },
+          { term: "angular velocity", ko: "각속도" },
+          { term: "moment of inertia", ko: "관성모멘트" },
+          { term: "kinetic energy", ko: "운동에너지" },
+          { term: "potential energy", ko: "위치에너지" },
+          { term: "mechanical energy", ko: "역학적 에너지" },
+          {
+            term: "conservation of energy",
+            ko: "에너지 보존"
+          },
+          { term: "impulse", ko: "충격량" },
+          { term: "elastic collision", ko: "탄성 충돌" },
+          { term: "inelastic collision", ko: "비탄성 충돌" },
+          {
+            term: "simple harmonic motion",
+            ko: "단순 조화 운동"
+          },
+          { term: "period", ko: "주기" },
+          { term: "resonance", ko: "공진" },
+          { term: "standing wave", ko: "정상파" },
+          { term: "interference", ko: "간섭" },
+          { term: "diffraction", ko: "회절" },
+          { term: "Doppler effect", ko: "도플러 효과" },
+          { term: "refractive index", ko: "굴절률" },
+          {
+            term: "total internal reflection",
+            ko: "전반사"
+          },
+          { term: "electric field", ko: "전기장" },
+          { term: "electric potential", ko: "전위" },
+          { term: "capacitance", ko: "전기용량" },
+          { term: "magnetic field", ko: "자기장" },
+          {
+            term: "electromagnetic induction",
+            ko: "전자기 유도"
+          },
+          { term: "alternating current", ko: "교류" },
+          { term: "direct current", ko: "직류" },
+          { term: "specific heat", ko: "비열" },
+          { term: "thermal expansion", ko: "열팽창" },
+          { term: "ideal gas", ko: "이상기체" },
+          { term: "entropy", ko: "엔트로피" },
+          { term: "radioactivity", ko: "방사능" },
+          { term: "half-life", ko: "반감기" },
+          { term: "nuclear fission", ko: "핵분열" },
+          { term: "nuclear fusion", ko: "핵융합" },
+          { term: "photoelectric effect", ko: "광전 효과" }
+        ],
+
+        hard: [
+          { term: "Lagrangian mechanics", ko: "라그랑주 역학" },
+          { term: "Hamiltonian mechanics", ko: "해밀턴 역학" },
+          { term: "generalized coordinate", ko: "일반화 좌표" },
+          {
+            term: "conservation of angular momentum",
+            ko: "각운동량 보존"
+          },
+          { term: "non-inertial frame", ko: "비관성계" },
+          { term: "Coriolis force", ko: "코리올리 힘" },
+          { term: "special relativity", ko: "특수 상대성이론" },
+          { term: "time dilation", ko: "시간 지연" },
+          { term: "length contraction", ko: "길이 수축" },
+          {
+            term: "mass-energy equivalence",
+            ko: "질량-에너지 등가"
+          },
+          { term: "quantum mechanics", ko: "양자역학" },
+          { term: "wave function", ko: "파동함수" },
+          {
+            term: "Schrodinger equation",
+            ko: "슈뢰딩거 방정식"
+          },
+          {
+            term: "uncertainty principle",
+            ko: "불확정성 원리"
+          },
+          { term: "quantum tunneling", ko: "양자 터널링" },
+          { term: "superposition", ko: "중첩" },
+          { term: "eigenvalue", ko: "고윳값" },
+          { term: "blackbody radiation", ko: "흑체 복사" },
+          { term: "Compton scattering", ko: "콤프턴 산란" },
+          { term: "de Broglie wavelength", ko: "드브로이 파장" },
+          { term: "statistical mechanics", ko: "통계역학" },
+          { term: "partition function", ko: "분배함수" },
+          { term: "Boltzmann distribution", ko: "볼츠만 분포" },
+          {
+            term: "Maxwell-Boltzmann distribution",
+            ko: "맥스웰-볼츠만 분포"
+          },
+          { term: "electromagnetic wave", ko: "전자기파" },
+          { term: "Maxwell's equations", ko: "맥스웰 방정식" },
+          { term: "Poynting vector", ko: "포인팅 벡터" },
+          { term: "polarization", ko: "편광" },
+          { term: "dispersion", ko: "분산" },
+          { term: "group velocity", ko: "군속도" },
+          { term: "phase velocity", ko: "위상속도" },
+          { term: "fluid dynamics", ko: "유체역학" },
+          {
+            term: "Bernoulli's principle",
+            ko: "베르누이 원리"
+          },
+          { term: "viscosity", ko: "점성" },
+          { term: "Reynolds number", ko: "레이놀즈수" },
+          { term: "plasma", ko: "플라스마" },
+          { term: "elementary particle", ko: "기본 입자" },
+          { term: "standard model", ko: "표준 모형" },
+          {
+            term: "spontaneous symmetry breaking",
+            ko: "자발적 대칭 깨짐"
+          },
+          { term: "gravitational wave", ko: "중력파" }
+        ]
+      },
+
+      lifesci: {
+        nameKo: "생명과학",
+        nameEn: "Life Science",
+
+        easy: [
+          { term: "cell", ko: "세포" },
+          { term: "organism", ko: "생물" },
+          { term: "plant", ko: "식물" },
+          { term: "animal", ko: "동물" },
+          { term: "bacteria", ko: "세균" },
+          { term: "virus", ko: "바이러스" },
+          { term: "fungus", ko: "균류" },
+          { term: "tissue", ko: "조직" },
+          { term: "organ", ko: "기관" },
+          { term: "blood", ko: "혈액" },
+          { term: "heart", ko: "심장" },
+          { term: "lung", ko: "폐" },
+          { term: "brain", ko: "뇌" },
+          { term: "nerve", ko: "신경" },
+          { term: "muscle", ko: "근육" },
+          { term: "bone", ko: "뼈" },
+          { term: "skin", ko: "피부" },
+          { term: "gene", ko: "유전자" },
+          { term: "DNA", ko: "디엔에이" },
+          { term: "protein", ko: "단백질" },
+          { term: "enzyme", ko: "효소" },
+          { term: "hormone", ko: "호르몬" },
+          { term: "nutrient", ko: "영양소" },
+          { term: "oxygen", ko: "산소" },
+          { term: "carbon dioxide", ko: "이산화탄소" },
+          { term: "photosynthesis", ko: "광합성" },
+          { term: "respiration", ko: "호흡" },
+          { term: "digestion", ko: "소화" },
+          { term: "reproduction", ko: "생식" },
+          { term: "growth", ko: "성장" },
+          { term: "evolution", ko: "진화" },
+          { term: "habitat", ko: "서식지" },
+          { term: "ecosystem", ko: "생태계" },
+          { term: "species", ko: "종" },
+          { term: "population", ko: "개체군" },
+          { term: "community", ko: "군집" },
+          { term: "predator", ko: "포식자" },
+          { term: "prey", ko: "피식자" },
+          { term: "adaptation", ko: "적응" },
+          { term: "homeostasis", ko: "항상성" }
+        ],
+
+        medium: [
+          { term: "cell membrane", ko: "세포막" },
+          { term: "nucleus", ko: "세포핵" },
+          { term: "mitochondrion", ko: "미토콘드리아" },
+          { term: "ribosome", ko: "리보솜" },
+          { term: "chloroplast", ko: "엽록체" },
+          { term: "cytoplasm", ko: "세포질" },
+          { term: "diffusion", ko: "확산" },
+          { term: "osmosis", ko: "삼투" },
+          { term: "active transport", ko: "능동 수송" },
+          {
+            term: "cellular respiration",
+            ko: "세포 호흡"
+          },
+          { term: "ATP", ko: "에이티피" },
+          { term: "mitosis", ko: "체세포 분열" },
+          { term: "meiosis", ko: "감수 분열" },
+          { term: "chromosome", ko: "염색체" },
+          { term: "allele", ko: "대립유전자" },
+          { term: "genotype", ko: "유전자형" },
+          { term: "phenotype", ko: "표현형" },
+          { term: "dominant trait", ko: "우성 형질" },
+          { term: "recessive trait", ko: "열성 형질" },
+          { term: "mutation", ko: "돌연변이" },
+          { term: "natural selection", ko: "자연선택" },
+          { term: "genetic variation", ko: "유전적 변이" },
+          { term: "food chain", ko: "먹이사슬" },
+          { term: "food web", ko: "먹이그물" },
+          { term: "energy pyramid", ko: "에너지 피라미드" },
+          {
+            term: "biogeochemical cycle",
+            ko: "생지화학적 순환"
+          },
+          { term: "nitrogen cycle", ko: "질소 순환" },
+          { term: "carbon cycle", ko: "탄소 순환" },
+          { term: "biodiversity", ko: "생물다양성" },
+          { term: "ecological succession", ko: "생태 천이" },
+          { term: "immune system", ko: "면역계" },
+          { term: "antibody", ko: "항체" },
+          { term: "antigen", ko: "항원" },
+          { term: "neuron", ko: "뉴런" },
+          { term: "synapse", ko: "시냅스" },
+          { term: "endocrine system", ko: "내분비계" },
+          { term: "kidney", ko: "콩팥" },
+          { term: "nephron", ko: "네프론" },
+          { term: "circulatory system", ko: "순환계" },
+          { term: "nervous system", ko: "신경계" }
+        ],
+
+        hard: [
+          { term: "gene regulation", ko: "유전자 조절" },
+          { term: "epigenetics", ko: "후성유전학" },
+          { term: "transcription factor", ko: "전사 인자" },
+          { term: "signal transduction", ko: "신호 전달" },
+          { term: "cell signaling", ko: "세포 신호전달" },
+          { term: "apoptosis", ko: "세포자멸사" },
+          {
+            term: "cell cycle checkpoint",
+            ko: "세포주기 점검 지점"
+          },
+          {
+            term: "stem cell differentiation",
+            ko: "줄기세포 분화"
+          },
+          { term: "membrane potential", ko: "막전위" },
+          { term: "action potential", ko: "활동전위" },
+          { term: "neurotransmitter", ko: "신경전달물질" },
+          { term: "synaptic plasticity", ko: "시냅스 가소성" },
+          { term: "hormonal feedback", ko: "호르몬 피드백" },
+          { term: "operon", ko: "오페론" },
+          {
+            term: "alternative splicing",
+            ko: "선택적 이어맞추기"
+          },
+          {
+            term: "post-translational modification",
+            ko: "번역 후 변형"
+          },
+          { term: "protein folding", ko: "단백질 접힘" },
+          { term: "molecular chaperone", ko: "분자 샤페론" },
+          {
+            term: "oxidative phosphorylation",
+            ko: "산화적 인산화"
+          },
+          {
+            term: "electron transport chain",
+            ko: "전자전달계"
+          },
+          { term: "chemiosmosis", ko: "화학삼투" },
+          { term: "Calvin cycle", ko: "캘빈 회로" },
+          { term: "photorespiration", ko: "광호흡" },
+          { term: "population genetics", ko: "집단유전학" },
+          { term: "genetic drift", ko: "유전적 부동" },
+          { term: "gene flow", ko: "유전자 흐름" },
+          {
+            term: "Hardy-Weinberg equilibrium",
+            ko: "하디-바인베르크 평형"
+          },
+          { term: "speciation", ko: "종분화" },
+          { term: "coevolution", ko: "공진화" },
+          { term: "phylogenetics", ko: "계통유전학" },
+          { term: "cladistics", ko: "분기분류학" },
+          { term: "ecological niche", ko: "생태적 지위" },
+          { term: "carrying capacity", ko: "환경수용력" },
+          { term: "keystone species", ko: "핵심종" },
+          { term: "trophic cascade", ko: "영양 단계 연쇄효과" },
+          { term: "primary productivity", ko: "일차 생산성" },
+          {
+            term: "ecological resilience",
+            ko: "생태계 회복탄력성"
+          },
+          { term: "immunological memory", ko: "면역 기억" },
+          {
+            term: "major histocompatibility complex",
+            ko: "주요 조직적합성 복합체"
+          },
+          { term: "autoimmune response", ko: "자가면역 반응" }
+        ]
+      },
+
+      chemistry: {
+        nameKo: "화학",
+        nameEn: "Chemistry",
+
+        easy: [
+          { term: "atom", ko: "원자" },
+          { term: "molecule", ko: "분자" },
+          { term: "element", ko: "원소" },
+          { term: "compound", ko: "화합물" },
+          { term: "mixture", ko: "혼합물" },
+          { term: "solid", ko: "고체" },
+          { term: "liquid", ko: "액체" },
+          { term: "gas", ko: "기체" },
+          { term: "solution", ko: "용액" },
+          { term: "solute", ko: "용질" },
+          { term: "solvent", ko: "용매" },
+          { term: "mass", ko: "질량" },
+          { term: "volume", ko: "부피" },
+          { term: "density", ko: "밀도" },
+          { term: "temperature", ko: "온도" },
+          { term: "pressure", ko: "압력" },
+          { term: "energy", ko: "에너지" },
+          { term: "reaction", ko: "반응" },
+          { term: "reactant", ko: "반응물" },
+          { term: "product", ko: "생성물" },
+          { term: "acid", ko: "산" },
+          { term: "base", ko: "염기" },
+          { term: "salt", ko: "염" },
+          { term: "ion", ko: "이온" },
+          { term: "cation", ko: "양이온" },
+          { term: "anion", ko: "음이온" },
+          { term: "electron", ko: "전자" },
+          { term: "proton", ko: "양성자" },
+          { term: "neutron", ko: "중성자" },
+          { term: "nucleus", ko: "원자핵" },
+          { term: "periodic table", ko: "주기율표" },
+          { term: "metal", ko: "금속" },
+          { term: "nonmetal", ko: "비금속" },
+          { term: "bond", ko: "결합" },
+          { term: "covalent bond", ko: "공유 결합" },
+          { term: "ionic bond", ko: "이온 결합" },
+          { term: "concentration", ko: "농도" },
+          { term: "indicator", ko: "지시약" },
+          { term: "precipitate", ko: "침전" },
+          { term: "catalyst", ko: "촉매" }
+        ],
+
+        medium: [
+          { term: "molar mass", ko: "몰 질량" },
+          { term: "mole", ko: "몰" },
+          { term: "Avogadro constant", ko: "아보가드로 상수" },
+          { term: "stoichiometry", ko: "화학량론" },
+          { term: "limiting reactant", ko: "한계 반응물" },
+          { term: "excess reactant", ko: "과량 반응물" },
+          { term: "molarity", ko: "몰농도" },
+          { term: "dilution", ko: "희석" },
+          { term: "electronegativity", ko: "전기음성도" },
+          { term: "polarity", ko: "극성" },
+          { term: "intermolecular force", ko: "분자 간 힘" },
+          { term: "hydrogen bond", ko: "수소 결합" },
+          { term: "van der Waals force", ko: "반데르발스 힘" },
+          { term: "oxidation", ko: "산화" },
+          { term: "reduction", ko: "환원" },
+          { term: "oxidation number", ko: "산화수" },
+          { term: "electrolyte", ko: "전해질" },
+          { term: "electrolysis", ko: "전기분해" },
+          { term: "galvanic cell", ko: "갈바니 전지" },
+          {
+            term: "standard electrode potential",
+            ko: "표준 전극 전위"
+          },
+          { term: "reaction rate", ko: "반응 속도" },
+          { term: "activation energy", ko: "활성화 에너지" },
+          { term: "chemical equilibrium", ko: "화학 평형" },
+          { term: "equilibrium constant", ko: "평형 상수" },
+          {
+            term: "Le Chatelier's principle",
+            ko: "르샤틀리에 원리"
+          },
+          { term: "pH", ko: "수소 이온 농도 지수" },
+          { term: "buffer solution", ko: "완충 용액" },
+          { term: "titration", ko: "적정" },
+          { term: "equivalence point", ko: "당량점" },
+          { term: "enthalpy", ko: "엔탈피" },
+          { term: "entropy", ko: "엔트로피" },
+          { term: "Gibbs free energy", ko: "깁스 자유에너지" },
+          { term: "exothermic reaction", ko: "발열 반응" },
+          { term: "endothermic reaction", ko: "흡열 반응" },
+          { term: "orbital", ko: "오비탈" },
+          { term: "electron configuration", ko: "전자 배치" },
+          { term: "isotope", ko: "동위원소" },
+          { term: "radioactive decay", ko: "방사성 붕괴" },
+          { term: "organic compound", ko: "유기 화합물" },
+          { term: "functional group", ko: "작용기" }
+        ],
+
+        hard: [
+          { term: "quantum number", ko: "양자수" },
+          { term: "wave-particle duality", ko: "파동-입자 이중성" },
+          {
+            term: "Pauli exclusion principle",
+            ko: "파울리 배타 원리"
+          },
+          { term: "Hund's rule", ko: "훈트 규칙" },
+          { term: "hybridization", ko: "혼성화" },
+          { term: "molecular orbital", ko: "분자 오비탈" },
+          { term: "bond order", ko: "결합 차수" },
+          { term: "crystal field theory", ko: "결정장 이론" },
+          { term: "coordination compound", ko: "배위 화합물" },
+          { term: "ligand", ko: "리간드" },
+          { term: "chelation", ko: "킬레이트화" },
+          { term: "spectroscopy", ko: "분광학" },
+          {
+            term: "infrared spectroscopy",
+            ko: "적외선 분광법"
+          },
+          {
+            term: "nuclear magnetic resonance",
+            ko: "핵자기 공명"
+          },
+          { term: "mass spectrometry", ko: "질량분석법" },
+          { term: "chromatography", ko: "크로마토그래피" },
+          { term: "reaction mechanism", ko: "반응 메커니즘" },
+          {
+            term: "rate-determining step",
+            ko: "속도 결정 단계"
+          },
+          { term: "transition state", ko: "전이 상태" },
+          {
+            term: "reaction intermediate",
+            ko: "반응 중간체"
+          },
+          { term: "nucleophile", ko: "친핵체" },
+          { term: "electrophile", ko: "친전자체" },
+          { term: "substitution reaction", ko: "치환 반응" },
+          { term: "elimination reaction", ko: "제거 반응" },
+          { term: "addition reaction", ko: "첨가 반응" },
+          { term: "stereochemistry", ko: "입체화학" },
+          { term: "chirality", ko: "카이랄성" },
+          { term: "enantiomer", ko: "거울상 이성질체" },
+          { term: "resonance structure", ko: "공명 구조" },
+          { term: "aromaticity", ko: "방향족성" },
+          { term: "chemical potential", ko: "화학 퍼텐셜" },
+          { term: "fugacity", ko: "퓨가시티" },
+          { term: "activity", ko: "활동도" },
+          { term: "partition function", ko: "분배함수" },
+          { term: "Boltzmann factor", ko: "볼츠만 인자" },
+          { term: "phase diagram", ko: "상평형도" },
+          { term: "critical point", ko: "임계점" },
+          { term: "triple point", ko: "삼중점" },
+          { term: "colligative property", ko: "총괄성" },
+          { term: "Debye-Huckel theory", ko: "디바이-휘켈 이론" }
+        ]
+      },
+
+      earth: {
+        nameKo: "지구과학",
+        nameEn: "Earth Science",
+
+        easy: [
+          { term: "Earth", ko: "지구" },
+          { term: "rock", ko: "암석" },
+          { term: "mineral", ko: "광물" },
+          { term: "soil", ko: "토양" },
+          { term: "water", ko: "물" },
+          { term: "ocean", ko: "해양" },
+          { term: "river", ko: "강" },
+          { term: "lake", ko: "호수" },
+          { term: "mountain", ko: "산" },
+          { term: "volcano", ko: "화산" },
+          { term: "earthquake", ko: "지진" },
+          { term: "weather", ko: "날씨" },
+          { term: "climate", ko: "기후" },
+          { term: "cloud", ko: "구름" },
+          { term: "rain", ko: "비" },
+          { term: "snow", ko: "눈" },
+          { term: "wind", ko: "바람" },
+          { term: "air", ko: "공기" },
+          { term: "atmosphere", ko: "대기" },
+          { term: "temperature", ko: "기온" },
+          { term: "humidity", ko: "습도" },
+          { term: "pressure", ko: "기압" },
+          { term: "storm", ko: "폭풍" },
+          { term: "wave", ko: "파도" },
+          { term: "tide", ko: "조석" },
+          { term: "fossil", ko: "화석" },
+          { term: "crust", ko: "지각" },
+          { term: "mantle", ko: "맨틀" },
+          { term: "core", ko: "핵" },
+          { term: "plate", ko: "판" },
+          { term: "erosion", ko: "침식" },
+          { term: "weathering", ko: "풍화" },
+          { term: "sediment", ko: "퇴적물" },
+          { term: "glacier", ko: "빙하" },
+          { term: "groundwater", ko: "지하수" },
+          { term: "island", ko: "섬" },
+          { term: "continent", ko: "대륙" },
+          { term: "map", ko: "지도" },
+          { term: "latitude", ko: "위도" },
+          { term: "longitude", ko: "경도" }
+        ],
+
+        medium: [
+          { term: "plate tectonics", ko: "판 구조론" },
+          { term: "continental drift", ko: "대륙 이동" },
+          { term: "convergent boundary", ko: "수렴형 경계" },
+          { term: "divergent boundary", ko: "발산형 경계" },
+          { term: "transform boundary", ko: "보존형 경계" },
+          { term: "subduction", ko: "섭입" },
+          { term: "seafloor spreading", ko: "해저 확장" },
+          { term: "magma", ko: "마그마" },
+          { term: "lava", ko: "용암" },
+          { term: "igneous rock", ko: "화성암" },
+          { term: "sedimentary rock", ko: "퇴적암" },
+          { term: "metamorphic rock", ko: "변성암" },
+          { term: "rock cycle", ko: "암석 순환" },
+          { term: "fault", ko: "단층" },
+          { term: "epicenter", ko: "진앙" },
+          { term: "seismic wave", ko: "지진파" },
+          { term: "tsunami", ko: "쓰나미" },
+          { term: "geological time", ko: "지질 시대" },
+          { term: "relative dating", ko: "상대 연령 측정" },
+          { term: "radiometric dating", ko: "방사성 연대 측정" },
+          { term: "water cycle", ko: "물의 순환" },
+          { term: "ocean current", ko: "해류" },
+          { term: "Coriolis effect", ko: "코리올리 효과" },
+          { term: "El Nino", ko: "엘니뇨" },
+          { term: "La Nina", ko: "라니냐" },
+          { term: "air mass", ko: "기단" },
+          { term: "front", ko: "전선" },
+          { term: "jet stream", ko: "제트기류" },
+          { term: "greenhouse effect", ko: "온실효과" },
+          { term: "global warming", ko: "지구 온난화" },
+          { term: "climate change", ko: "기후 변화" },
+          { term: "carbon cycle", ko: "탄소 순환" },
+          { term: "ozone layer", ko: "오존층" },
+          { term: "watershed", ko: "유역" },
+          { term: "aquifer", ko: "대수층" },
+          { term: "porosity", ko: "공극률" },
+          { term: "permeability", ko: "투수성" },
+          { term: "salinity", ko: "염분" },
+          { term: "ocean trench", ko: "해구" },
+          { term: "mid-ocean ridge", ko: "중앙 해령" }
+        ],
+
+        hard: [
+          { term: "isostasy", ko: "지각평형" },
+          { term: "mantle convection", ko: "맨틀 대류" },
+          { term: "paleomagnetism", ko: "고지자기" },
+          { term: "magnetic reversal", ko: "지자기 역전" },
+          { term: "hot spot", ko: "열점" },
+          { term: "Wilson cycle", ko: "윌슨 순환" },
+          { term: "orogeny", ko: "조산운동" },
+          { term: "lithosphere", ko: "암석권" },
+          { term: "asthenosphere", ko: "연약권" },
+          { term: "seismic tomography", ko: "지진파 단층촬영" },
+          { term: "P wave", ko: "P파" },
+          { term: "S wave", ko: "S파" },
+          { term: "Moho discontinuity", ko: "모호 불연속면" },
+          { term: "geothermal gradient", ko: "지온 경사" },
+          { term: "partial melting", ko: "부분 용융" },
+          {
+            term: "fractional crystallization",
+            ko: "분별 결정"
+          },
+          {
+            term: "Bowen's reaction series",
+            ko: "보웬의 반응 계열"
+          },
+          { term: "facies", ko: "상" },
+          { term: "stratigraphy", ko: "층서학" },
+          { term: "unconformity", ko: "부정합" },
+          { term: "index fossil", ko: "표준 화석" },
+          { term: "mass extinction", ko: "대멸종" },
+          { term: "Milankovitch cycle", ko: "밀란코비치 주기" },
+          { term: "paleoclimate", ko: "고기후" },
+          {
+            term: "thermohaline circulation",
+            ko: "열염 순환"
+          },
+          { term: "Ekman transport", ko: "에크만 수송" },
+          { term: "upwelling", ko: "용승" },
+          { term: "ocean acidification", ko: "해양 산성화" },
+          { term: "radiative forcing", ko: "복사 강제력" },
+          { term: "climate feedback", ko: "기후 피드백" },
+          { term: "albedo", ko: "알베도" },
+          { term: "adiabatic lapse rate", ko: "단열 감률" },
+          { term: "atmospheric stability", ko: "대기 안정도" },
+          { term: "potential vorticity", ko: "위치 소용돌이도" },
+          { term: "Rossby wave", ko: "로스비파" },
+          { term: "Hadley cell", ko: "해들리 순환" },
+          { term: "monsoon circulation", ko: "계절풍 순환" },
+          { term: "remote sensing", ko: "원격 탐사" },
+          {
+            term: "geographic information system",
+            ko: "지리정보시스템"
+          },
+          { term: "paleoseismology", ko: "고지진학" }
+        ]
+      },
+
+      astronomy: {
+        nameKo: "천문학",
+        nameEn: "Astronomy",
+
+        easy: [
+          { term: "Sun", ko: "태양" },
+          { term: "Moon", ko: "달" },
+          { term: "star", ko: "별" },
+          { term: "planet", ko: "행성" },
+          { term: "Earth", ko: "지구" },
+          { term: "Mars", ko: "화성" },
+          { term: "Jupiter", ko: "목성" },
+          { term: "Saturn", ko: "토성" },
+          { term: "galaxy", ko: "은하" },
+          { term: "universe", ko: "우주" },
+          { term: "space", ko: "우주 공간" },
+          { term: "orbit", ko: "궤도" },
+          { term: "gravity", ko: "중력" },
+          { term: "telescope", ko: "망원경" },
+          { term: "comet", ko: "혜성" },
+          { term: "asteroid", ko: "소행성" },
+          { term: "meteor", ko: "유성" },
+          { term: "constellation", ko: "별자리" },
+          { term: "light", ko: "빛" },
+          { term: "distance", ko: "거리" },
+          { term: "year", ko: "년" },
+          { term: "day", ko: "하루" },
+          { term: "night", ko: "밤" },
+          { term: "eclipse", ko: "식" },
+          { term: "solar eclipse", ko: "일식" },
+          { term: "lunar eclipse", ko: "월식" },
+          { term: "phase", ko: "위상" },
+          { term: "full moon", ko: "보름달" },
+          { term: "new moon", ko: "삭" },
+          { term: "satellite", ko: "위성" },
+          { term: "rocket", ko: "로켓" },
+          { term: "spacecraft", ko: "우주선" },
+          { term: "astronaut", ko: "우주비행사" },
+          { term: "crater", ko: "충돌구" },
+          { term: "solar system", ko: "태양계" },
+          { term: "Milky Way", ko: "우리은하" },
+          { term: "black hole", ko: "블랙홀" },
+          { term: "nebula", ko: "성운" },
+          { term: "supernova", ko: "초신성" },
+          { term: "light-year", ko: "광년" }
+        ],
+
+        medium: [
+          { term: "stellar evolution", ko: "항성 진화" },
+          { term: "main sequence", ko: "주계열" },
+          { term: "red giant", ko: "적색거성" },
+          { term: "white dwarf", ko: "백색왜성" },
+          { term: "neutron star", ko: "중성자별" },
+          { term: "event horizon", ko: "사건의 지평선" },
+          { term: "accretion disk", ko: "강착 원반" },
+          { term: "binary star", ko: "쌍성" },
+          { term: "exoplanet", ko: "외계행성" },
+          { term: "habitable zone", ko: "생명가능지대" },
+          { term: "apparent magnitude", ko: "겉보기 등급" },
+          { term: "absolute magnitude", ko: "절대 등급" },
+          { term: "luminosity", ko: "광도" },
+          { term: "spectral type", ko: "분광형" },
+          {
+            term: "Hertzsprung-Russell diagram",
+            ko: "헤르츠스프룽-러셀도"
+          },
+          { term: "parallax", ko: "연주시차" },
+          { term: "redshift", ko: "적색편이" },
+          { term: "blueshift", ko: "청색편이" },
+          { term: "Doppler effect", ko: "도플러 효과" },
+          {
+            term: "cosmic microwave background",
+            ko: "우주 마이크로파 배경"
+          },
+          { term: "dark matter", ko: "암흑물질" },
+          { term: "dark energy", ko: "암흑에너지" },
+          { term: "Big Bang theory", ko: "빅뱅 이론" },
+          { term: "galaxy cluster", ko: "은하단" },
+          { term: "spiral galaxy", ko: "나선은하" },
+          { term: "elliptical galaxy", ko: "타원은하" },
+          { term: "irregular galaxy", ko: "불규칙은하" },
+          { term: "interstellar medium", ko: "성간물질" },
+          {
+            term: "protoplanetary disk",
+            ko: "원시행성계 원반"
+          },
+          { term: "solar wind", ko: "태양풍" },
+          { term: "sunspot", ko: "흑점" },
+          { term: "solar flare", ko: "태양 플레어" },
+          { term: "corona", ko: "코로나" },
+          { term: "chromosphere", ko: "채층" },
+          { term: "photosphere", ko: "광구" },
+          { term: "Kepler's law", ko: "케플러 법칙" },
+          { term: "escape velocity", ko: "탈출 속도" },
+          { term: "orbital period", ko: "공전 주기" },
+          { term: "rotation period", ko: "자전 주기" },
+          { term: "astronomical unit", ko: "천문단위" }
+        ],
+
+        hard: [
+          { term: "general relativity", ko: "일반 상대성이론" },
+          { term: "spacetime curvature", ko: "시공간 곡률" },
+          { term: "gravitational lensing", ko: "중력 렌즈" },
+          { term: "gravitational wave", ko: "중력파" },
+          {
+            term: "Schwarzschild radius",
+            ko: "슈바르츠실트 반지름"
+          },
+          { term: "singularity", ko: "특이점" },
+          { term: "Hawking radiation", ko: "호킹 복사" },
+          { term: "quasar", ko: "퀘이사" },
+          {
+            term: "active galactic nucleus",
+            ko: "활동은하핵"
+          },
+          { term: "pulsar", ko: "펄서" },
+          { term: "magnetar", ko: "마그네타" },
+          { term: "gamma-ray burst", ko: "감마선 폭발" },
+          { term: "Type Ia supernova", ko: "Ia형 초신성" },
+          {
+            term: "Chandrasekhar limit",
+            ko: "찬드라세카르 한계"
+          },
+          { term: "nucleosynthesis", ko: "핵합성" },
+          { term: "stellar metallicity", ko: "항성 금속함량" },
+          { term: "Jeans instability", ko: "진스 불안정성" },
+          { term: "virial theorem", ko: "비리얼 정리" },
+          {
+            term: "cosmological principle",
+            ko: "우주론적 원리"
+          },
+          { term: "Hubble constant", ko: "허블 상수" },
+          { term: "cosmic inflation", ko: "우주 급팽창" },
+          {
+            term: "baryonic acoustic oscillation",
+            ko: "바리온 음향 진동"
+          },
+          {
+            term: "cosmological redshift",
+            ko: "우주론적 적색편이"
+          },
+          { term: "recombination epoch", ko: "재결합 시대" },
+          { term: "reionization", ko: "재이온화" },
+          { term: "large-scale structure", ko: "대규모 구조" },
+          {
+            term: "gravitational collapse",
+            ko: "중력 붕괴"
+          },
+          { term: "Lagrange point", ko: "라그랑주점" },
+          { term: "Roche limit", ko: "로슈 한계" },
+          { term: "tidal locking", ko: "조석 고정" },
+          { term: "transit method", ko: "통과법" },
+          {
+            term: "radial velocity method",
+            ko: "시선속도법"
+          },
+          { term: "spectroscopy", ko: "분광학" },
+          { term: "adaptive optics", ko: "적응광학" },
+          { term: "interferometry", ko: "간섭계" },
+          { term: "radio astronomy", ko: "전파천문학" },
+          { term: "X-ray astronomy", ko: "엑스선 천문학" },
+          { term: "astrometry", ko: "측성학" },
+          { term: "celestial mechanics", ko: "천체역학" },
+          {
+            term: "cosmic distance ladder",
+            ko: "우주 거리 사다리"
+          }
+        ]
+      }
+    };
+
+    const levelNames = {
+      easy: "하 · Easy",
+      medium: "중 · Medium",
+      hard: "상 · Hard"
+    };
+
+    let selectedCategory = Object.keys(VOCAB_DATA)[0];
+    let selectedLevel = "easy";
+    let selectedMode = "study";
+
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let score = 0;
+    let answered = false;
+    let wrongAnswers = [];
+
+    const categoryGrid = document.getElementById("categoryGrid");
+    const wordGrid = document.getElementById("wordGrid");
+    const studyTitle = document.getElementById("studyTitle");
+    const studySub = document.getElementById("studySub");
+    const searchInput = document.getElementById("searchInput");
+    const studySection = document.getElementById("studySection");
+    const quizIntro = document.getElementById("quizIntro");
+    const quizSection = document.getElementById("quizSection");
+
+    function shuffle(array){
+      const arr = [...array];
+
+      for(let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+
+      return arr;
+    }
+
+    function renderCategories(){
+      categoryGrid.innerHTML = "";
+
+      Object.entries(VOCAB_DATA).forEach(([key, cat]) => {
+        const btn = document.createElement("button");
+
+        btn.className =
+          "category-btn" +
+          (key === selectedCategory ? " active" : "");
+
+        btn.innerHTML =
+          cat.nameKo +
+          "<span>" +
+          cat.nameEn +
+          " · 120 words</span>";
+
+        btn.addEventListener("click", () => {
+          selectedCategory = key;
+          renderCategories();
+
+          if(selectedMode === "study"){
+            renderWords();
+          }
+
+          updateQuizIntro();
+        });
+
+        categoryGrid.appendChild(btn);
+      });
+    }
+
+    function renderWords(){
+      const cat = VOCAB_DATA[selectedCategory];
+      const query = searchInput.value.trim().toLowerCase();
+
+      const words = cat[selectedLevel].filter(item =>
+        item.term.toLowerCase().includes(query) ||
+        item.ko.toLowerCase().includes(query)
+      );
+
+      studyTitle.textContent =
+        cat.nameKo + " 영어 단어";
+
+      studySub.textContent =
+        cat.nameEn +
+        " · " +
+        levelNames[selectedLevel] +
+        " · " +
+        words.length +
+        "개 표시";
+
+      wordGrid.innerHTML = "";
+
+      words.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "word-card";
+
+        card.innerHTML = `
+          <div>
+            <div class="no">
+              WORD ${String(index + 1).padStart(2, "0")}
+            </div>
+
+            <h3>${escapeHtml(item.term)}</h3>
+            <div class="ko">${escapeHtml(item.ko)}</div>
+          </div>
+
+          <button class="speak-btn" type="button">
+            🔊 발음 듣기
+          </button>
+        `;
+
+        card
+          .querySelector("button")
+          .addEventListener("click", () => speak(item.term));
+
+        wordGrid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(value){
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function speak(text){
+      if(!("speechSynthesis" in window)){
+        alert("이 브라우저에서는 음성 읽기를 지원하지 않습니다.");
+        return;
+      }
+
+      speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.85;
+
+      speechSynthesis.speak(utterance);
+    }
+
+    function switchMode(mode){
+      selectedMode = mode;
+
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.classList.toggle(
+          "active",
+          btn.dataset.mode === mode
+        );
+      });
+
+      quizSection.classList.add("hidden");
+
+      if(mode === "study"){
+        studySection.classList.remove("hidden");
+        quizIntro.classList.add("hidden");
+        renderWords();
+      }else{
+        studySection.classList.add("hidden");
+        quizIntro.classList.remove("hidden");
+        updateQuizIntro();
+      }
+    }
+
+    function updateQuizIntro(){
+      const cat = VOCAB_DATA[selectedCategory];
+
+      document.getElementById("quizIntroTitle").textContent =
+        cat.nameKo + " 90문제 퀴즈";
+    }
+
+    function makeQuiz(){
+      const cat = VOCAB_DATA[selectedCategory];
+      const levels = ["easy", "medium", "hard"];
+
+      quizQuestions = [];
+
+      levels.forEach(level => {
+        shuffle(cat[level])
+          .slice(0, 30)
+          .forEach(item => {
+            quizQuestions.push({
+              ...item,
+              level
+            });
+          });
+      });
+
+      quizQuestions = shuffle(quizQuestions);
+      quizIndex = 0;
+      score = 0;
+      answered = false;
+      wrongAnswers = [];
+    }
+
+    function startQuiz(){
+      makeQuiz();
+
+      quizIntro.classList.add("hidden");
+      studySection.classList.add("hidden");
+      quizSection.classList.remove("hidden");
+
+      document
+        .getElementById("questionArea")
+        .classList.remove("hidden");
+
+      document
+        .getElementById("resultArea")
+        .classList.add("hidden");
+
+      showQuestion();
+    }
+
+    function buildChoices(question){
+      const cat = VOCAB_DATA[selectedCategory];
+
+      const sameLevel = cat[question.level].filter(
+        item => item.term !== question.term
+      );
+
+      let distractors = shuffle(sameLevel)
+        .slice(0, 3)
+        .map(item => item.ko);
+
+      if(new Set(distractors).size < 3){
+        const all = Object.values(cat)
+          .flat()
+          .filter(item => item.term !== question.term);
+
+        distractors = shuffle([
+          ...new Set(
+            all
+              .map(item => item.ko)
+              .filter(x => x !== question.ko)
+          )
+        ]).slice(0, 3);
+      }
+
+      return shuffle([
+        question.ko,
+        ...distractors
+      ]);
+    }
+
+    function showQuestion(){
+      answered = false;
+
+      const q = quizQuestions[quizIndex];
+      const cat = VOCAB_DATA[selectedCategory];
+
+      document.getElementById("quizCategory").textContent =
+        cat.nameKo + " · " + cat.nameEn;
+
+      document.getElementById("questionCounter").textContent =
+        (quizIndex + 1) + " / " + quizQuestions.length;
+
+      document.getElementById("progressBar").style.width =
+        (quizIndex / quizQuestions.length * 100) + "%";
+
+      document.getElementById("questionLevel").textContent =
+        levelNames[q.level];
+
+      document.getElementById("questionWord").textContent =
+        q.term;
+
+      document.getElementById("feedback").textContent = "";
+
+      document
+        .getElementById("nextBtn")
+        .classList.add("hidden");
+
+      const answers =
+        document.getElementById("answerButtons");
+
+      answers.innerHTML = "";
+
+      buildChoices(q).forEach(choice => {
+        const btn = document.createElement("button");
+
+        btn.className = "answer-btn";
+        btn.textContent = choice;
+
+        btn.addEventListener("click", () => {
+          checkAnswer(btn, choice, q);
+        });
+
+        answers.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(clicked, choice, q){
+      if(answered){
+        return;
+      }
+
+      answered = true;
+
+      const buttons = [
+        ...document.querySelectorAll(".answer-btn")
+      ];
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+
+        if(btn.textContent === q.ko){
+          btn.classList.add("correct");
+        }
+      });
+
+      const feedback =
+        document.getElementById("feedback");
+
+      if(choice === q.ko){
+        score++;
+
+        feedback.textContent = "정답입니다!";
+        feedback.style.color = "var(--good)";
+      }else{
+        clicked.classList.add("wrong");
+
+        feedback.textContent =
+          "오답입니다. 정답: " + q.ko;
+
+        feedback.style.color = "var(--bad)";
+
+        wrongAnswers.push({
+          term: q.term,
+          correct: q.ko,
+          selected: choice,
+          level: q.level
+        });
+      }
+
+      document
+        .getElementById("nextBtn")
+        .classList.remove("hidden");
+    }
+
+    function nextQuestion(){
+      quizIndex++;
+
+      if(quizIndex >= quizQuestions.length){
+        showResult();
+      }else{
+        showQuestion();
+      }
+    }
+
+    function showResult(){
+      document.getElementById("progressBar").style.width =
+        "100%";
+
+      document
+        .getElementById("questionArea")
+        .classList.add("hidden");
+
+      const result =
+        document.getElementById("resultArea");
+
+      result.classList.remove("hidden");
+
+      document.getElementById("resultScore").textContent =
+        score + " / " + quizQuestions.length;
+
+      const percent = Math.round(
+        score / quizQuestions.length * 100
+      );
+
+      let message = "기초부터 다시 복습해 보세요.";
+
+      if(percent >= 90){
+        message =
+          "Excellent! 전문 영어 어휘력이 매우 탄탄합니다.";
+      }else if(percent >= 75){
+        message =
+          "Great job! 틀린 단어만 보완하면 됩니다.";
+      }else if(percent >= 60){
+        message =
+          "Good start! 중간·상 난이도를 조금 더 복습해 보세요.";
+      }
+
+      document.getElementById("resultMessage").textContent =
+        percent + "점 · " + message;
+
+      const wrongList =
+        document.getElementById("wrongList");
+
+      wrongList.innerHTML = "";
+
+      if(wrongAnswers.length === 0){
+        wrongList.innerHTML = `
+          <div class="wrong-item">
+            모든 문제를 맞혔습니다. 완벽합니다!
+          </div>
+        `;
+      }else{
+        const title = document.createElement("h3");
+
+        title.textContent =
+          "오답 단어 " +
+          wrongAnswers.length +
+          "개";
+
+        wrongList.appendChild(title);
+
+        wrongAnswers.slice(0, 30).forEach(item => {
+          const div = document.createElement("div");
+          div.className = "wrong-item";
+
+          div.innerHTML =
+            "<b>" +
+            escapeHtml(item.term) +
+            "</b> · " +
+            escapeHtml(item.correct) +
+            " <span style='color:var(--muted)'>(" +
+            levelNames[item.level] +
+            ")</span>";
+
+          wrongList.appendChild(div);
+        });
+
+        if(wrongAnswers.length > 30){
+          const more = document.createElement("div");
+          more.className = "wrong-item";
+
+          more.textContent =
+            "오답이 많아 앞의 30개만 표시했습니다.";
+
+          wrongList.appendChild(more);
+        }
+      }
+    }
+
+    document
+      .querySelectorAll(".difficulty-btn")
+      .forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedLevel = btn.dataset.level;
+
+          document
+            .querySelectorAll(".difficulty-btn")
+            .forEach(button => {
+              button.classList.toggle(
+                "active",
+                button === btn
+              );
+            });
+
+          renderWords();
+        });
+      });
+
+    document
+      .querySelectorAll(".mode-btn")
+      .forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchMode(btn.dataset.mode);
+        });
+      });
+
+    searchInput.addEventListener("input", renderWords);
+
+    document
+      .getElementById("startQuizBtn")
+      .addEventListener("click", startQuiz);
+
+    document
+      .getElementById("nextBtn")
+      .addEventListener("click", nextQuestion);
+
+    document
+      .getElementById("retryBtn")
+      .addEventListener("click", startQuiz);
+
+    document
+      .getElementById("backBtn")
+      .addEventListener("click", () => {
+        switchMode("study");
+      });
+
+    renderCategories();
+    renderWords();
+    updateQuizIntro();
+  </script>
+</body>
+</html>
